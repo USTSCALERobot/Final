@@ -17,15 +17,6 @@ import re
 import gpiod
 import os
 
-import sys
-from pathlib import Path
-
-# Add the parent directory (root folder) to Python's search path
-root_dir = Path(__file__).resolve().parent.parent
-sys.path.append(str(root_dir))
-
-from UIChipRequest2 import get_selection_option
-
 # Turn on Phoenix system and initialize resting position
 phx.turn_on()
 phx.rest_position()
@@ -474,12 +465,12 @@ def main():
 
 
     # --- Selection Logic ---
-    match get_selection_option():
-        case "Option 1":
+    match os.environ.get("SELECTED_OPTION"):
+        case "Original":
             selection_option1(circuits,detections) 
-        case "Option 2":
+        case "FIFO":
             selection_option2(detections)
-        case "Option 3":
+        case "Sort by Size":
             selection_option3(detections)
         case _:
             print("No selection option chosen.")

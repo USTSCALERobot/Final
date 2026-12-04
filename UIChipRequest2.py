@@ -208,10 +208,10 @@ def on_wakeword_detected(event):
    #
     speech_to_text()
 
-def get_selection_option():
-    return selection_option.get()
-
 def submit_request():
+
+    os.environ["SELECTED_OPTION"] = str(selection_options.get())
+
     request_type = selected_request.get()
     match request_type:
         case "Request Part":
@@ -240,9 +240,11 @@ if __name__ == "__main__":
     dan_listen = ttk.Label(chip_request, text="● Listening for Hey Dan", foreground="green")
     dan_listen.pack(pady=3)
 
-    selection_option = ttk.Combobox(chip_request, values=["Original", "FIFO", "Sort by Size"], state="readonly")
-    selection_option.set("Select an option")
-    selection_option.pack(pady=3)
+    global selection_options
+
+    selection_options = ttk.Combobox(chip_request, values=["Original", "FIFO", "Sort by Size"], state="readonly")
+    selection_options.set("Select an option")
+    selection_options.pack(pady=3)
 
     request_options = ["Request Part", "Request Circuit", "No Request"]
     selected_request = tk.StringVar(value=request_options[2])  # Default selection

@@ -240,7 +240,7 @@ if __name__ == "__main__":
     dan_listen = ttk.Label(chip_request, text="● Listening for Hey Dan", foreground="green")
     dan_listen.pack(pady=3)
 
-    selection_option = ttk.Combobox(chip_request, values=["Option 1", "Option 2", "Option 3"], state="readonly")
+    selection_option = ttk.Combobox(chip_request, values=["Original", "FIFO", "Sort by Size"], state="readonly")
     selection_option.set("Select an option")
     selection_option.pack(pady=3)
 

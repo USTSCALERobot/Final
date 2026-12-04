@@ -16,6 +16,7 @@ import math
 import re
 import gpiod
 import os
+from UIChipRequest2 import get_selection_option
 
 # Turn on Phoenix system and initialize resting position
 phx.turn_on()
@@ -465,9 +466,16 @@ def main():
 
 
     # --- Selection Logic ---
-    #selection_option1(circuits,detections)
-    selection_option2(detections)
-    # selection_option3(detections)
+    match get_selection_option():
+        case "Option 1":
+            selection_option1(circuits,detections) 
+        case "Option 2":
+            selection_option2(detections)
+        case "Option 3":
+            selection_option3(detections)
+        case _:
+            print("No selection option chosen.")
+            return
     
     print("All operations complete. Resting.")
  

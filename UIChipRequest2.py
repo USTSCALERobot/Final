@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import tkinter as tk
+import tkinter.ttk as ttk
 import subprocess
 import speech_recognition as sr
 from difflib import SequenceMatcher
@@ -207,6 +208,19 @@ def on_wakeword_detected(event):
    #
     speech_to_text()
 
+def get_selection_option():
+    return selection_option.get()
+
+def submit_request():
+    request_type = selected_request.get()
+    match request_type:
+        case "Request Part":
+            save_input()
+        case "Request Circuit":
+            save_circuit_input()
+        case "No Request":
+            save_no_input()
+
 # --- GUI ---
 if __name__ == "__main__":
     chip_request = tk.Tk()
@@ -220,18 +234,37 @@ if __name__ == "__main__":
     listener_thread = threading.Thread(target=wake_word_listener, args=(chip_request,), daemon=True)
     listener_thread.start()
     
-    tk.Label(text="Chip / Circuit Input").pack(pady=(8,2))
-    chip_id = tk.Entry()
+    ttk.Label(text="Chip / Circuit Input").pack(pady=(8, 2))
+    chip_id = ttk.Combobox(chip_request, values=["SN7414N", "DM7414N"]) #Add new chip values here
     chip_id.pack(fill="x", padx=10)
-    dan_listen = tk.Label(text="Listening for Hey Dan",background="red")
-    dan_listen.pack(pady= 3)
-    tk.Button(chip_request, text="Speech to Text (Vosk)",   command=speech_to_text).pack(pady=3)
-    tk.Button(chip_request, text="Submit Part Request",   command=save_input).pack(pady=3)
-    tk.Button(chip_request, text="Submit Circuit Request",command=save_circuit_input).pack(pady=3)
-    tk.Button(chip_request, text="Submit No Request",     command=save_no_input).pack(pady=3)
-    tk.Button(chip_request, text="Load Previous Request", command=load_previous_request).pack(pady=3)
+    dan_listen = ttk.Label(chip_request, text="● Listening for Hey Dan", foreground="green")
+    dan_listen.pack(pady=3)
 
+    selection_option = ttk.Combobox(chip_request, values=["Option 1", "Option 2", "Option 3"], state="readonly")
+    selection_option.set("Select an option")
+    selection_option.pack(pady=3)
 
+    request_options = ["Request Part", "Request Circuit", "No Request"]
+    selected_request = tk.StringVar(value=request_options[2])  # Default selection
+
+    requests_label = ttk.Label(chip_request, text="Select Request Type:").pack(pady=(10, 2))
+
+    segmented_frame = ttk.Frame(chip_request)
+
+    ttk.Style(chip_request).configure("Toolbutton", background="lightgray")
+    ttk.Style(chip_request).map(
+        "Toolbutton",
+        foreground=[("selected", "purple")]
+    )
+
+    for i, option in enumerate(request_options):
+        rb = ttk.Radiobutton(segmented_frame, text=option, variable=selected_request, value=option, style="Toolbutton")
+        rb.grid(row=0, column=i, sticky="ew")
+
+    segmented_frame.pack(pady=3)
+    ttk.Button(chip_request, text="Submit",                   command=submit_request).pack(pady=3)
+    ttk.Button(chip_request, text="Speech to Text (Vosk)",    command=speech_to_text).pack(pady=3)
+    ttk.Button(chip_request, text="Load Previous Request",    command=load_previous_request).pack(pady=3)
 
     chip_request.mainloop()
     if 'listener_thread' in globals() and listener_thread.is_alive():

@@ -29,7 +29,7 @@ HAILO_PYTHON = os.environ.get("HAILO_PYTHON", "/usr/bin/python3")
 def run_ui_chip_request():
     print("\n=== UI: request input (part/circuit, large-part toggle) ===")
     
-    result = subprocess.run(["python3", UI_HANDLER])
+    result = subprocess.run(["python3", UI_HANDLER,], input=selection, text=True)
     if result.returncode != 0:
         sys.exit(f"UI Chip Request failed with return code {result.returncode}")
     

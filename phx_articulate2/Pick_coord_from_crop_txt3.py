@@ -8,6 +8,7 @@
 #   TODO: add description...
 ########################################################################
 
+import sys, json
 import kinematics as kin
 import numpy as np
 import phx
@@ -464,8 +465,16 @@ def main():
         return
 
 
-    # --- Selection Logic ---
-    match os.environ.get("SELECTED_OPTION"):
+    # --- Selection Logic ---        
+
+    # loads the file from the json dump in UIChipRequest2
+    if len(sys.argv) > 1:
+        data = json.loads(sys.argv[1])
+
+    else:
+        print("No selection provided")
+
+    match data["selection"]:
         case "Original":
             selection_option1(circuits,detections) 
         case "FIFO":

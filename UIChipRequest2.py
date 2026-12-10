@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import json
 import tkinter as tk
 import tkinter.ttk as ttk
 import subprocess
@@ -210,8 +211,9 @@ def on_wakeword_detected(event):
 
 def submit_request():
 
-    os.environ["SELECTED_OPTION"] = str(selection_options.get())
-
+    global selection
+    selection = json.dumps({"selection" : str(selection_options.get())})
+    
     request_type = selected_request.get()
     match request_type:
         case "Request Part":

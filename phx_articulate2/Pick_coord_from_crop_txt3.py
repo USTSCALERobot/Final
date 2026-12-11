@@ -10,6 +10,7 @@
 
 import kinematics as kin
 import numpy as np
+import sys
 import phx
 import time
 import math
@@ -465,7 +466,9 @@ def main():
 
 
     # --- Selection Logic ---
-    match os.environ.get("SELECTED_OPTION"):
+    selection_option = sys.stdin.read()
+
+    match selection_option:
         case "Original":
             selection_option1(circuits,detections) 
         case "FIFO":

@@ -29,9 +29,18 @@ HAILO_PYTHON = os.environ.get("HAILO_PYTHON", "/usr/bin/python3")
 def run_ui_chip_request():
     print("\n=== UI: request input (part/circuit, large-part toggle) ===")
     
-    result = subprocess.run(["python3", UI_HANDLER,], input=selection, text=True)
+    result = subprocess.run(["python3", UI_HANDLER], capture_output=True, text=True)
     if result.returncode != 0:
         sys.exit(f"UI Chip Request failed with return code {result.returncode}")
+
+    result_stdout = result.stdout.strip("\n")
+    selection_options = ["Original", "FIFO", "Sort by Size"]
+    global selection_option
+    selection_option = next((opt for opt in selection_options if opt in result_stdout), None)
+
+    if len(selection_option) == 0:
+        print("Warning: No selection option found in UI output. Defaulting to 'Original'.")
+        selection_option = "Original"
     
     print("UI complete.")
 
@@ -107,7 +116,7 @@ def run_arm_handler():
     print("\n=== ARM: pick frame 1 → 1s belt nudge → pick frame 2; drop-offs via Circuits.txt ===")
     env = os.environ.copy()
     env["EXTRA_RUN_SEC"] = EXTRA_RUN_SEC
-    result = subprocess.run(["python3", ARM_HANDLER], env=env)
+    result = subprocess.run(["python3", ARM_HANDLER], env=env, input=selection_option, text=True)
     if result.returncode != 0:
         sys.exit(f"ARM Handler failed with return code {result.returncode}")
     print("ARM sequence completed.")

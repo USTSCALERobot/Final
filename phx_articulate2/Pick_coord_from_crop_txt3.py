@@ -11,6 +11,7 @@
 import sys, json
 import kinematics as kin
 import numpy as np
+import sys
 import phx
 import time
 import math
@@ -465,16 +466,10 @@ def main():
         return
 
 
-    # --- Selection Logic ---        
+    # --- Selection Logic ---
+    selection_option = sys.stdin.read()
 
-    # loads the file from the json dump in UIChipRequest2
-    if len(sys.argv) > 1:
-        data = json.loads(sys.argv[1])
-
-    else:
-        print("No selection provided")
-
-    match data["selection"]:
+    match selection_option:
         case "Original":
             selection_option1(circuits,detections) 
         case "FIFO":

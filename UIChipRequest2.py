@@ -213,6 +213,7 @@ def submit_request():
 
     global selection
     selection = json.dumps({"selection" : str(selection_options.get())})
+    print(selection_options.get())
     
     request_type = selected_request.get()
     match request_type:

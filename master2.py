@@ -33,12 +33,13 @@ def run_ui_chip_request():
     if result.returncode != 0:
         sys.exit(f"UI Chip Request failed with return code {result.returncode}")
 
-    result_stdout = result.stdout.strip("\n")
+    result_stdout = result.stdout
+    print(result_stdout)
     selection_options = ["Original", "FIFO", "Sort by Size"]
     global selection_option
     selection_option = next((opt for opt in selection_options if opt in result_stdout), None)
 
-    if len(selection_option) == 0:
+    if selection_option == None:
         print("Warning: No selection option found in UI output. Defaulting to 'Original'.")
         selection_option = "Original"
     
